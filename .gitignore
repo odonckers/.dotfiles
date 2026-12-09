@@ -2,7 +2,6 @@
 
 /dev/.config/nvim/lazy-lock.json
 /dev/.config/tmux/plugins
-/dev/.config/yazi/plugins
 /dev/.config/zed/prompts
 
 /desktop-macos/.config/karabiner/automatic_backups

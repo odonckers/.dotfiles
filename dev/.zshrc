@@ -18,7 +18,7 @@ if [[ -d "$HOME/.oh-my-zsh" ]]; then
   RPROMPT='$(tf_version_prompt_info)'
 
   # https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/vscode#choosing-an-editor
-  VSCODE=code-insiders
+  (( $+commands[code-insiders] )) && VSCODE=code-insiders
 
   source $ZSH/oh-my-zsh.sh
 fi

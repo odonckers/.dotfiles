@@ -1,12 +1,14 @@
 {
   "trustedformulae": [
     "anomalyco/tap/opencode",
+    "coder/coder/coder",
     "hashicorp/tap/terraform",
     "jetbrains/utils/kotlin-lsp"
   ],
   "trustedtaps": [
     "alajmo/mani",
     "anomalyco/tap",
+    "coder/coder",
     "docker/tap",
     "hashicorp/tap",
     "jetbrains/utils",

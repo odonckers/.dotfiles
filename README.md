@@ -46,6 +46,7 @@ A few useful stops on the tour:
 - [`dev/.config`](dev/.config) contains the shared application configurations.
 - [`desktop-linux/.config`](desktop-linux/.config) contains the Linux desktop setup.
 - [`dev-macos/Installers`](dev-macos/Installers) contains optional macOS setup scripts.
+- [`dev-macos/.local/bin/crex`](dev-macos/.local/bin/crex) gets a Coder workspace ready for Rex.app: `crex` starts it, starts its Rex server, and opens Rex's Add Remote Host panel with the address on your clipboard. `crex up` restarts a stopped workspace and reconnects Rex.app.
 
 ## First install
 

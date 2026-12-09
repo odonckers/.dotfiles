@@ -5,6 +5,7 @@ tap "docker/tap", trusted: true
 tap "hashicorp/tap", trusted: true
 tap "jetbrains/utils", "https://github.com/JetBrains/homebrew-utils", trusted: true if OS.mac?
 tap "jstkdng/programs", trusted: true
+tap "k1low/tap", trusted: true
 tap "michael-denyer/tap", trusted: true
 tap "scarce/taps", trusted: true
 # Browser automation CLI for AI agents
@@ -131,6 +132,8 @@ brew "anomalyco/tap/opencode", trusted: true
 brew "scarce/taps/axel", trusted: true if OS.mac?
 # pstack agent skills
 brew "michael-denyer/tap/open-pstack", trusted: true
+# Markdown viewer that opens .md files in a browser
+brew "k1low/tap/mo", trusted: true
 # Terraform
 brew "hashicorp/tap/terraform", trusted: true
 # Vault
@@ -140,7 +143,6 @@ brew "jetbrains/utils/kotlin-lsp", trusted: true if OS.mac?
 # Drop in replacement for ueberzug written in C++
 brew "jstkdng/programs/ueberzugpp" if OS.mac?
 # Password manager that keeps all passwords secure behind one password
-cask "cursor" if OS.mac?
 cask "cursor-cli" if OS.mac?
 cask "raycast" if OS.mac?
 cask "1password" if OS.mac?
@@ -176,6 +178,24 @@ cask "microsoft-powerpoint" if OS.mac?
 cask "microsoft-teams" if OS.mac?
 # Build, run, and govern agents across the software development lifecycle
 cask "docker/tap/sbx", trusted: true if OS.mac?
+# Chromium-based web browser with a vertical tab sidebar
+cask "ardia" if OS.mac?
+# AI teammates that work across your apps and tools
+cask "grok-bot" if OS.mac?
+# Write, edit, and chat about your code with AI
+cask "grok-build-app" if OS.mac?
+# LaTeX editor
+cask "lattice" if OS.mac?
+# App to write, plan, collaborate, and get organised
+cask "notion" if OS.mac?
+# Tiling window manager with stable logical windows
+cask "anomalyco/tap/spaceman" if OS.mac?
+# Minimal GUI for AI code agents
+cask "t3-code" if OS.mac?
+# Terminal-based web browser
+cask "terminal-browser" if OS.mac?
+# To-do list
+cask "todoist-app" if OS.mac?
 # Music streaming service
 cask "spotify" if OS.mac?
 # Video game digital distribution service
@@ -185,7 +205,6 @@ cask "tailscale-app" if OS.mac?
 # Virtual machines UI using QEMU
 cask "utm" if OS.mac?
 # Open-source code editor
-cask "visual-studio-code" if OS.mac?
 # Open-source code editor
 cask "visual-studio-code@insiders" if OS.mac?
 # Native desktop client for WhatsApp
@@ -206,6 +225,7 @@ npm "@anthropic-ai/sandbox-runtime"
 npm "@apps/cli"
 npm "@apps/jetpack"
 npm "@fission-ai/openspec"
+npm "@playwright/cli"
 npm "@vtsls/language-server"
 npm "azurite"
 npm "gulp"

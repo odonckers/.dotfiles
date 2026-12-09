@@ -45,7 +45,6 @@ imagemagick
 jq
 kdeconnect
 keyd
-kitty
 lazygit
 libreoffice-still
 linux

@@ -34,7 +34,7 @@
     "tooltip-format-disconnected": "Disconnected",
     "interval": 3,
     "spacing": 1,
-    "on-click": "kitty --class=systemctl.tui -e nmtui"
+    "on-click": "ghostty --class=systemctl.tui -e nmtui"
   },
   "battery": {
     "format": "{capacity}% {icon}",
@@ -59,7 +59,7 @@
     "format-disabled": "󰂲",
     "format-connected": "󰂱",
     "tooltip-format": "Devices connected: {num_connections}",
-    "on-click": "kitty --class=systemctl.tui -e bluetui"
+    "on-click": "ghostty --class=systemctl.tui -e bluetui"
   },
   "pulseaudio": {
     "format": "{volume}% {icon}",
@@ -78,7 +78,7 @@
         "default": ["", ""]
     },
     "tooltip-format": "{volume}% | {desc}",
-    "on-click": "kitty --class=systemctl.tui -e wiremix",
+    "on-click": "ghostty --class=systemctl.tui -e wiremix",
 
     "return-type": "json",
     "signal": 8,

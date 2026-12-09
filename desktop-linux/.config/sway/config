@@ -12,7 +12,7 @@ set $up k
 set $right l
 
 set $files nautilus
-set $term kitty
+set $term ghostty
 set $menu wmenu-run
 set $browser librewolf
 

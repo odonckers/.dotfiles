@@ -30,7 +30,11 @@ machine_packages() {
   printf '%s\n' dev
   case "$(uname -s)" in
     Darwin) printf '%s\n' dev-macos desktop-macos ;;
-    Linux) printf '%s\n' dev-linux desktop-linux ;;
+    Linux)
+      printf '%s\n' dev-linux
+      # Coder workspaces have no desktop.
+      [[ -n "${CODER:-}" ]] || printf '%s\n' desktop-linux
+      ;;
     *) die "unsupported OS: $(uname -s)" ;;
   esac
 }

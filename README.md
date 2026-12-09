@@ -46,6 +46,8 @@ A few useful stops on the tour:
 - [`dev/.config`](dev/.config) contains the shared application configurations.
 - [`desktop-linux/.config`](desktop-linux/.config) contains the Linux desktop setup.
 - [`dev-macos/Installers`](dev-macos/Installers) contains optional macOS setup scripts.
+- [`dev-macos/.config/raycast`](dev-macos/.config/raycast) holds Raycast script commands, snippets, and quicklinks; see its README for the one-time setup.
+- [`dev-macos/.config/rex`](dev-macos/.config/rex) is the Rex config. Its `plugins/` folder is generated and not committed: run `leaf rex install` on a new Mac to bring the leaf plugin back.
 - [`dev-macos/.config/rex/coder`](dev-macos/.config/rex/coder) is a Rex plugin for Coder workspaces. **Coder: Set Up Workspace** in the palette starts a workspace and its Rex server, then opens Add Remote Host with the address on your clipboard. **Coder: Start Workspace** and **Coder: Stop Workspace** handle the rest.
 
 ## First install

@@ -1,0 +1,160 @@
+[
+  {
+    "name": "Bethel GitLab: Home",
+    "link": "https://git.bethelservice.org",
+    "icon": "brand-gitlab",
+    "tags": [
+      "bethel",
+      "gitlab",
+      "git",
+      "repo",
+      "code"
+    ]
+  },
+  {
+    "name": "Bethel GitLab: Search",
+    "link": "https://git.bethelservice.org/search?search={argument name=\"query\"}",
+    "icon": "brand-gitlab",
+    "tags": [
+      "bethel",
+      "gitlab",
+      "git",
+      "repo",
+      "code",
+      "search"
+    ]
+  },
+  {
+    "name": "Bethel GitLab: Open Repo",
+    "link": "https://git.bethelservice.org/{argument name=\"group/repo\" | raw}",
+    "icon": "brand-gitlab",
+    "tags": [
+      "bethel",
+      "gitlab",
+      "git",
+      "repo",
+      "code"
+    ]
+  },
+  {
+    "name": "Bethel Techdocs: Home",
+    "link": "https://techdocs.bethelservice.org",
+    "icon": "brand-hugo",
+    "tags": [
+      "bethel",
+      "docs"
+    ]
+  },
+  {
+    "name": "Bethel Sourcebot: Home",
+    "link": "https://sourcebot.git.bethelservice.org",
+    "icon": "code-block",
+    "tags": [
+      "bethel",
+      "code"
+    ]
+  },
+  {
+    "name": "Bethel Sourcebot: Search",
+    "link": "https://sourcebot.git.bethelservice.org/search?query={argument name=\"query\"}",
+    "icon": "magnifying-glass",
+    "tags": [
+      "bethel",
+      "code",
+      "search"
+    ]
+  },
+  {
+    "name": "Bethel Sourcebot: Ask",
+    "link": "https://sourcebot.git.bethelservice.org/chat",
+    "icon": "ai-chat",
+    "tags": [
+      "bethel",
+      "code",
+      "ai"
+    ]
+  },
+  {
+    "name": "Bethel Directory: Search",
+    "link": "https://hub.jw.org/directory/en/person-search?q=%7B%22search%22%3A%22{argument name=\"name\"}%22%2C%22branchGuid%22%3A%22baf01c9f-18fb-4b60-b709-93051143696a%22%7D",
+    "icon": "person-lines",
+    "tags": [
+      "bethel",
+      "directory",
+      "search",
+      "people"
+    ]
+  },
+  {
+    "name": "Claude Docs: Search",
+    "link": "https://docs.claude.com/en/search?q={argument name=\"query\"}",
+    "icon": "brand-claude",
+    "tags": [
+      "docs",
+      "search",
+      "ai"
+    ]
+  },
+  {
+    "name": "MDN: Search",
+    "link": "https://developer.mozilla.org/en-US/search?q={argument name=\"query\"}",
+    "icon": "brand-html5",
+    "tags": [
+      "docs",
+      "search",
+      "web"
+    ]
+  },
+  {
+    "name": "Angular Docs: Search",
+    "link": "https://www.google.com/search?q=site%3Aangular.dev+{argument name=\"query\"}",
+    "icon": "brand-angularjs",
+    "tags": [
+      "docs",
+      "search",
+      "web"
+    ]
+  },
+  {
+    "name": "Duende Docs: Search",
+    "link": "https://www.google.com/search?q=site%3Adocs.duendesoftware.com+{argument name=\"query\"}",
+    "icon": "fingerprint",
+    "tags": [
+      "docs",
+      "search",
+      "dotnet",
+      "auth"
+    ]
+  },
+  {
+    "name": "Terraform Docs: Search",
+    "link": "https://www.google.com/search?q=%28site%3Aregistry.terraform.io+OR+site%3Adeveloper.hashicorp.com%2Fterraform%29+{argument name=\"query\"}",
+    "icon": "layers",
+    "tags": [
+      "docs",
+      "search",
+      "infra"
+    ]
+  },
+  {
+    "name": "OAuth & OpenID Specs: Search",
+    "link": "https://www.google.com/search?q=%28site%3Aoauth.net+OR+site%3Aopenid.net+OR+site%3Adatatracker.ietf.org+OR+site%3Arfc-editor.org%29+{argument name=\"query\"}",
+    "icon": "key",
+    "tags": [
+      "docs",
+      "search",
+      "auth",
+      "spec"
+    ]
+  },
+  {
+    "name": "IETF RFCs: Search",
+    "link": "https://datatracker.ietf.org/doc/search?name={argument name=\"query\"}&rfcs=on&activedrafts=on",
+    "icon": "book",
+    "tags": [
+      "docs",
+      "search",
+      "spec"
+    ]
+  }
+]

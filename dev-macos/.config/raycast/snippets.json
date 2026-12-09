@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Claude: Review Diff",
+    "keyword": ";review",
+    "text": "Review the current diff for correctness bugs, missed edge cases, and anything that breaks existing behavior. Rank findings by severity and skip style nits."
+  },
+  {
+    "name": "Claude: Explain Error",
+    "keyword": ";why",
+    "text": "Explain what causes this error and the smallest fix:\n\n{clipboard}"
+  },
+  {
+    "name": "Claude: Plan First",
+    "keyword": ";plan",
+    "text": "Before changing anything, read the relevant code and propose a short plan. Wait for my go-ahead."
+  },
+  {
+    "name": "Date: Today (ISO)",
+    "keyword": ";date",
+    "text": "{date format=\"yyyy-MM-dd\"}"
+  }
+]

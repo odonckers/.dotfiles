@@ -3,7 +3,10 @@
     "anomalyco/tap/opencode",
     "coder/coder/coder",
     "hashicorp/tap/terraform",
-    "jetbrains/utils/kotlin-lsp"
+    "jetbrains/utils/kotlin-lsp",
+    "k1low/tap/mo",
+    "michael-denyer/tap/open-pstack",
+    "scarce/taps/axel"
   ],
   "trustedtaps": [
     "alajmo/mani",
@@ -15,6 +18,7 @@
     "jstkdng/programs"
   ],
   "trustedcasks": [
+    "anomalyco/tap/spaceman",
     "docker/tap/sbx"
   ]
 }

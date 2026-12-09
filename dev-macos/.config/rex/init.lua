@@ -1,0 +1,33 @@
+-- >>> leaf >>>
+-- Managed by `leaf rex install`; `leaf rex uninstall` removes it.
+-- plugin: a55ea9689b312a41
+dofile("/Users/odonckers/.config/rex/plugins/leaf/init.lua").setup({ bin = { "/Users/odonckers/.cargo/bin/leaf" } })
+-- open: document
+-- <<< leaf <<<
+
+-- Axel: open the floating launcher/inbox from anywhere in Rex.
+-- Append to ~/.config/rex/init.lua and run `rex config reload`.
+rex.action({
+	name = "axel",
+	title = "Axel: launcher / inbox",
+	description = "Open Axel as a floating centered pane in the current window",
+	category = "Agents",
+	run = function(ctx)
+		rex.session.new_layer({
+			session_id = ctx.session_id,
+			bounds = { 0.15, 0.10, 0.70, 0.80 },
+			focus = true,
+			layout = {
+				block = {
+					flavor = "com.superlogical.terminal.shell",
+					label = "axel",
+					options = { command = { "axel", "ui" }, exit = { on_completion = true } },
+				},
+			},
+		})
+	end,
+})
+rex.bind("ctrl+a>a", "axel")
+
+-- Coder workspaces: Coder: Set Up / Start / Stop Workspace in the palette.
+dofile(os.getenv("HOME") .. "/.config/rex/coder/init.lua").setup()

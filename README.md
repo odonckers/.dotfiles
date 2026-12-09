@@ -50,6 +50,24 @@ A few useful stops on the tour:
 - [`dev-macos/.config/rex`](dev-macos/.config/rex) is the Rex config. Its `plugins/` folder is generated and not committed: run `leaf rex install` on a new Mac to bring the leaf plugin back.
 - [`dev-macos/.config/rex/coder`](dev-macos/.config/rex/coder) is a Rex plugin for Coder workspaces. **Coder: Set Up Workspace** in the palette starts a workspace and its Rex server, then opens Add Remote Host with the address on your clipboard. **Coder: Start Workspace** and **Coder: Stop Workspace** handle the rest.
 
+## New machine or Coder workspace
+
+`install.sh` does the whole setup and is safe to run again. It links the
+packages (moving any file that is in the way to `~/.dotfiles-backup`), then
+installs tools from the Brewfile and `dev-macos/Installers`.
+
+```sh
+git clone https://github.com/odonckers/.dotfiles.git ~/.dotfiles
+~/.dotfiles/install.sh                    # macOS, or Linux in Coder
+~/.dotfiles/install.sh --tools            # also install tools on a Linux desktop
+~/.dotfiles/install.sh --macos-defaults   # also apply macos/.setup.sh
+```
+
+In Coder, set the workspace's **Dotfiles URL** to this repository. Coder runs
+`install.sh` on every start, links the dotfiles right away, and finishes the
+tool install in the background (`tail -f ~/.local/state/dotfiles-install.log`).
+Workspaces skip `desktop-linux`.
+
 ## First install
 
 Install [GNU Stow](https://www.gnu.org/software/stow/), clone the repository,

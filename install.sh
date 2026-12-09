@@ -71,7 +71,18 @@ link() {
   "$dots" sync
 }
 
+# /home/linuxbrew is outside the persistent home, so Homebrew lives in
+# ~/.linuxbrew and the default prefix is a link to it, recreated on each start.
+link_linuxbrew() {
+  [[ "$OS" == Linux && ! -e /home/linuxbrew/.linuxbrew ]] || return 0
+  mkdir -p "$HOME/.linuxbrew"
+  sudo_ mkdir -p /home/linuxbrew && sudo_ ln -s "$HOME/.linuxbrew" /home/linuxbrew/.linuxbrew
+}
+
 ensure_brew() {
+  # Coder sets USER to the Coder username, which is not the workspace account.
+  USER=$(id -un) && export USER
+  link_linuxbrew || warn "Could not link /home/linuxbrew."
   load_brew && return
   say "Installing Homebrew"
   if [[ "$OS" == Darwin ]]; then

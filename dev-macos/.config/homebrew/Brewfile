@@ -5,19 +5,19 @@ tap "docker/tap", trusted: true
 tap "hashicorp/tap", trusted: true
 tap "jetbrains/utils", "https://github.com/JetBrains/homebrew-utils", trusted: true if OS.mac?
 tap "jstkdng/programs", trusted: true
-tap "k1low/tap", trusted: true
+tap "k1low/tap", trusted: true if OS.mac?
 tap "michael-denyer/tap", trusted: true
 tap "scarce/taps", trusted: true
 # Browser automation CLI for AI agents
-brew "agent-browser" if OS.mac?
+brew "agent-browser"
 # Automatic configure script builder
-brew "autoconf" if OS.mac?
+brew "autoconf"
 # Collection of over 500 reusable autoconf macros
-brew "autoconf-archive" if OS.mac?
+brew "autoconf-archive"
 # Tool for generating GNU Standards-compliant Makefiles
-brew "automake" if OS.mac?
+brew "automake"
 # Use AWS IAM credentials to authenticate to Kubernetes
-brew "aws-iam-authenticator" if OS.mac?
+brew "aws-iam-authenticator"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -25,13 +25,13 @@ brew "bat"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "bun"
 # Object-file caching compiler wrapper
-brew "ccache" if OS.mac?
+brew "ccache"
 # Versatile and fast Unicode/ASCII/ANSI graphics renderer
-brew "chafa" if OS.mac?
+brew "chafa"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
-brew "cloudflared" if OS.mac?
+brew "cloudflared"
 # Cross-platform make
-brew "cmake" if OS.mac?
+brew "cmake"
 # Tool for provisioning self-hosted development environments with Terraform
 brew "coder/coder/coder"
 # Modern, maintained replacement for ls
@@ -39,11 +39,11 @@ brew "eza"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
-brew "ffmpeg" if OS.mac?
+brew "ffmpeg"
 # Generic library support script
-brew "libtool" if OS.mac?
+brew "libtool"
 # Text editor for your terminal: easy, powerful and fast
-brew "fresh-editor" if OS.mac?
+brew "fresh-editor"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
@@ -51,9 +51,9 @@ brew "gh"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
 # Git extension for versioning large files
-brew "git-lfs" if OS.mac?
+brew "git-lfs"
 # Audit git repos for secrets
-brew "gitleaks" if OS.mac?
+brew "gitleaks"
 # Open-source GitLab command-line tool
 brew "glab"
 # Easiest way to access your cloud
@@ -61,21 +61,21 @@ brew "granted"
 # Tool for glamorous shell scripts
 brew "gum"
 # Configurable static site generator
-brew "hugo" if OS.mac?
+brew "hugo"
 # Tools and libraries to manipulate images in select formats
-brew "imagemagick" if OS.mac?
+brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Handy way to save and run project-specific commands
 brew "just"
 # Modern load testing tool, using Go and JavaScript
-brew "k6" if OS.mac?
+brew "k6"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "k9s"
 # Simple terminal UI for git commands
 brew "lazygit"
 # Next-gen compiler infrastructure
-brew "llvm" if OS.mac?
+brew "llvm"
 # Language Server for the Lua language
 brew "lua-language-server"
 # Package manager for the Lua programming language
@@ -83,25 +83,25 @@ brew "luarocks"
 # CLI tool to help you manage repositories
 brew "mani"
 # Netwide Assembler (NASM) is an 80x86 assembler
-brew "nasm" if OS.mac?
+brew "nasm"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Small build system for use with gyp or CMake
-brew "ninja" if OS.mac?
+brew "ninja"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node@24"
 # General-purpose scripting language
-brew "php" if OS.mac?
+brew "php"
 # Package compiler and linker metadata toolkit
-brew "pkgconf" if OS.mac?
+brew "pkgconf"
 # PDF rendering library (based on the xpdf-3.0 code base)
-brew "poppler" if OS.mac?
+brew "poppler"
 # SVG rendering tool and library
-brew "resvg" if OS.mac?
+brew "resvg"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # 7-Zip is a file archiver with a high compression ratio
-brew "sevenzip" if OS.mac?
+brew "sevenzip"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
 # Opinionated Lua code formatter
@@ -113,11 +113,11 @@ brew "tmuxinator"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Maintained ctags implementation
-brew "universal-ctags" if OS.mac?
+brew "universal-ctags"
 # Simple terminal image viewer written in Rust
-brew "viu" if OS.mac?
+brew "viu"
 # Watch files and take action when they change
-brew "watchman" if OS.mac?
+brew "watchman"
 # Internet file retriever
 brew "wget"
 # Generate your Xcode project from a spec file and your folder structure
@@ -133,7 +133,7 @@ brew "scarce/taps/axel", trusted: true if OS.mac?
 # pstack agent skills
 brew "michael-denyer/tap/open-pstack", trusted: true
 # Markdown viewer that opens .md files in a browser
-brew "k1low/tap/mo", trusted: true
+brew "k1low/tap/mo", trusted: true if OS.mac?
 # Terraform
 brew "hashicorp/tap/terraform", trusted: true
 # Vault
@@ -141,7 +141,7 @@ brew "hashicorp/tap/vault"
 # Official Language Server Protocol for the Kotlin language
 brew "jetbrains/utils/kotlin-lsp", trusted: true if OS.mac?
 # Drop in replacement for ueberzug written in C++
-brew "jstkdng/programs/ueberzugpp" if OS.mac?
+brew "jstkdng/programs/ueberzugpp"
 # Password manager that keeps all passwords secure behind one password
 cask "cursor-cli" if OS.mac?
 cask "raycast" if OS.mac?
@@ -217,7 +217,8 @@ cask "zoom" if OS.mac?
 brew "go" if OS.linux?
 brew "dotnet" if OS.linux?
 brew "awscli" if OS.linux?
-uv "repowise"
+# Fails to build on Linux (tree-sitter-gdscript)
+uv "repowise" if OS.mac?
 uv "specify-cli", source: "git+https://github.com/github/spec-kit.git"
 npm "@angular/cli"
 npm "@angular/language-server"
@@ -225,6 +226,7 @@ npm "@anthropic-ai/sandbox-runtime"
 npm "@apps/cli"
 npm "@apps/jetpack"
 npm "@fission-ai/openspec"
+npm "@openai/codex" if OS.linux?
 npm "@playwright/cli"
 npm "@vtsls/language-server"
 npm "azurite"

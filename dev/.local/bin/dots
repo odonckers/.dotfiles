@@ -14,6 +14,7 @@ usage() {
     'Commands:' \
     '  sync    Restow the packages for this machine' \
     '  check   Preview the restow and report conflicts without changing anything' \
+    '  doctor  Report drift between this machine and the dotfiles (changes nothing)' \
     '  help    Show this help menu'
 }
 
@@ -57,6 +58,83 @@ dots_check() {
   printf 'Dotfiles can be stowed cleanly.\n'
 }
 
+# Each check prints its problems and returns 1 if it found any.
+problems=0
+report() {
+  local title="$1"
+  shift
+  local out
+  out=$("$@" 2>&1) && [[ -z $out ]] && { printf 'ok    %s\n' "$title"; return; }
+  printf 'DRIFT %s\n' "$title"
+  [[ -n $out ]] && printf '%s\n' "$out" | sed 's/^/      /'
+  problems=$((problems + 1))
+}
+
+# Tracked files that are not linked back into the repo.
+check_links() {
+  local pkg file live
+  for pkg in $(machine_packages); do
+    while IFS= read -r file; do
+      live=$(realpath "$HOME/${file#*/}" 2>/dev/null) || { printf 'missing ~/%s\n' "${file#*/}"; continue; }
+      [[ $live == "$DOTFILES_DIR/$file" ]] || printf 'not linked ~/%s\n' "${file#*/}"
+    done < <(git -C "$DOTFILES_DIR" ls-files "$pkg")
+  done
+}
+
+# Symlinks whose target is gone.
+check_dangling() {
+  local dir
+  for dir in "$HOME" "$HOME/.local/bin" "$HOME/.config" /usr/local/bin; do
+    [[ -d $dir ]] || continue
+    find "$dir" -maxdepth 2 -type l ! -exec test -e {} \; -print 2>/dev/null
+  done
+}
+
+# Brewfile entries that are missing, and installed packages no Brewfile lists.
+# Other setups add their own Brewfiles to ~/.config/dots/Brewfile.d.
+check_brew() {
+  local brewfile="$DOTFILES_DIR/dev-macos/.config/homebrew/Brewfile" all extra
+  local -a dropins=()
+  command -v brew >/dev/null || return 0
+  shopt -s nullglob
+  dropins=("${XDG_CONFIG_HOME:-$HOME/.config}"/dots/Brewfile.d/*)
+  shopt -u nullglob
+  all=$(mktemp)
+  cat "$brewfile" "${dropins[@]}" >"$all"
+  HOMEBREW_NO_AUTO_UPDATE=1 brew bundle check --no-upgrade --file="$all" >/dev/null 2>&1 ||
+    printf 'Brewfile entries are not installed: run brew bundle check --verbose --file=%s\n' "$brewfile"
+  extra=$(HOMEBREW_NO_AUTO_UPDATE=1 brew bundle cleanup --file="$all" 2>/dev/null |
+    sed -n '/^Would uninstall/,/^Would `brew cleanup`/p' | grep -v '^Would' || true)
+  rm -f "$all"
+  [[ -z $extra ]] || printf 'installed but not in a Brewfile:\n%s\n' "$extra"
+}
+
+# Claude profiles keep their own copies of shared skills. Report copies that
+# differ between profiles, or from the skill a Homebrew cask ships.
+check_skills() {
+  local skill name other cask
+  for skill in "$HOME"/.claude-*/skills/*/SKILL.md; do
+    [[ -f $skill ]] || continue
+    name=$(basename "$(dirname "$skill")")
+    for other in "$HOME"/.claude-*/skills/"$name"/SKILL.md; do
+      [[ $other > $skill ]] && ! cmp -s "$skill" "$other" &&
+        printf 'skill %s differs: %s vs %s\n' "$name" "${skill#$HOME/}" "${other#$HOME/}"
+    done
+    cask=$(ls -d "${HOMEBREW_PREFIX:-/opt/homebrew}"/Caskroom/"$name"/*/"$name"/skills/default/"$name"/SKILL.md 2>/dev/null | tail -1)
+    [[ -z $cask ]] || cmp -s "$skill" "$cask" ||
+      printf 'skill %s is older than its cask: copy %s to %s\n' "$name" "$cask" "${skill#$HOME/}"
+  done
+}
+
+dots_doctor() {
+  require_command git
+  report "tracked files are linked" check_links
+  report "no dangling symlinks" check_dangling
+  report "Brewfile matches installed packages" check_brew
+  report "shared Claude skills match" check_skills
+  (( problems == 0 )) || die "$problems check(s) found drift"
+}
+
 command_name="${1:-help}"
 case "$command_name" in
   help | -h | --help)
@@ -69,6 +147,10 @@ case "$command_name" in
   check)
     [[ $# -eq 1 ]] || die "usage: dots check"
     dots_check
+    ;;
+  doctor)
+    [[ $# -eq 1 ]] || die "usage: dots doctor"
+    dots_doctor
     ;;
   *)
     die "unknown command: $command_name (run '$PROGRAM help')"

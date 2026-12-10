@@ -21,6 +21,16 @@ Preview the restow and report conflicts without changing anything:
 dots check
 ```
 
+Report drift between the machine and the repo, also without changing anything:
+
+```sh
+dots doctor
+```
+
+It checks that every tracked file is linked, lists dangling symlinks, compares
+installed Homebrew packages with the Brewfile, and compares the copies of
+skills shared between Claude profiles.
+
 ## Appearance
 
 There is no shared theme layer. Ghostty, tmux, Neovim, and the other tools use
@@ -39,6 +49,7 @@ it owns beneath the home directory.
 | [`desktop-macos`](desktop-macos) | Karabiner and other macOS desktop behavior |
 | [`dev-linux`](dev-linux) | Linux-specific shell and terminal settings |
 | [`desktop-linux`](desktop-linux) | Sway, Waybar, Wofi, and the Linux desktop environment |
+| [`macos`](macos) | `.setup.sh`, the macOS `defaults` settings. Not a Stow package; `install.sh --macos-defaults` runs it |
 
 A few useful stops on the tour:
 
@@ -49,6 +60,34 @@ A few useful stops on the tour:
 - [`dev-macos/.config/raycast`](dev-macos/.config/raycast) holds Raycast script commands, snippets, and quicklinks; see its README for the one-time setup.
 - [`dev-macos/.config/rex`](dev-macos/.config/rex) is the Rex config. Its `plugins/` folder is generated and not committed: run `leaf rex install` on a new Mac to bring the leaf plugin back.
 - [`dev-macos/.config/rex/coder`](dev-macos/.config/rex/coder) is a Rex plugin for Coder workspaces. **Coder: Set Up Workspace** in the palette starts a workspace and its Rex server, then opens Add Remote Host with the address on your clipboard. **Coder: Start Workspace** and **Coder: Stop Workspace** handle the rest.
+
+## Claude Code profiles
+
+Each `~/.claude-<name>` directory is a Claude Code profile. `claude-<name>` runs
+Claude Code with that profile, and `claude-set-desktop-profile` points
+`~/.claude` and Claude Desktop at one. Only the personal profile lives here,
+in [`dev/.claude-personal`](dev/.claude-personal). Other profiles come from
+their own private setups, so this repo never names them.
+
+Skills that should be in more than one profile are copied into each profile,
+not linked across profiles. The personal copies are in
+`dev/.claude-personal/skills`. `dots doctor` reports a copy that differs from
+another profile's copy, or from the skill a Homebrew cask ships. When it does,
+copy the newer `SKILL.md` over the old ones. Plugins, such as pstack, are
+enabled per profile in each `settings.json`.
+
+## Private add-ons
+
+A private setup can add config without this repo knowing about it:
+
+| Drop-in folder | Loaded by |
+| --- | --- |
+| `~/.config/zsh/env.d/*.zsh` | `.zshenv` |
+| `~/.config/zsh/rc.d/*.zsh` | `.zshrc` |
+| `~/.config/dots/Brewfile.d/*` | `dots doctor`, as wanted packages |
+
+Secrets never go in this repo. Keep them in `~/.zshenv.local`, which is not
+tracked.
 
 ## New machine or Coder workspace
 
@@ -85,5 +124,14 @@ stow -t ~ dev dev-linux desktop-linux
 ```
 
 After that first install, use `dots sync` instead of choosing the packages by
-hand. These are personal configurations, so review the parts you plan to use
+hand.
+
+## Keeping it in sync
+
+The repo is the record of the machine. When you install or remove something:
+
+1. Edit the Brewfile (or the matching installer) by hand. Don't overwrite it
+   with `brew bundle dump`, which drops the comments and `if OS.mac?` guards.
+2. Run `dots doctor` and fix what it reports.
+3. Commit the change. These are personal configurations, so review the parts you plan to use
 and adapt them to your machine.

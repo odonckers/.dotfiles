@@ -12,7 +12,6 @@ export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:$HOME/.go/bin"
 export PATH="$PATH:$HOME/.dotnet/tools"
 export PATH="$PATH:$HOME/.aspire/bin"
-export PATH="$PATH:$HOME/.opencode/bin"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"

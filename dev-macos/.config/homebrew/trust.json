@@ -1,6 +1,5 @@
 {
   "trustedformulae": [
-    "anomalyco/tap/opencode",
     "coder/coder/coder",
     "hashicorp/tap/terraform",
     "jetbrains/utils/kotlin-lsp",

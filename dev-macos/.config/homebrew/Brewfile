@@ -126,8 +126,6 @@ brew "xcodegen" if OS.mac?
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
-# The AI coding agent built for the terminal.
-brew "anomalyco/tap/opencode", trusted: true
 # Agent launcher used by Rex (ctrl+a>a)
 brew "scarce/taps/axel", trusted: true if OS.mac?
 # pstack agent skills

@@ -133,6 +133,17 @@ install_tools() {
     "$INSTALLERS/$f.sh" || warn "$f installer failed."
   done
 
+  # pstack for the non-Claude harnesses. Claude profiles get it from their
+  # settings.json; open-pstack's claude step ignores CLAUDE_CONFIG_DIR.
+  if have open-pstack; then
+    local harnesses=() h
+    for h in codex agy; do have "$h" && harnesses+=("$h"); done
+    if ((${#harnesses[@]})); then
+      say "Installing pstack into ${harnesses[*]}"
+      open-pstack --only "$(IFS=,; echo "${harnesses[*]}")" --yes || warn "pstack install failed."
+    fi
+  fi
+
   local tpm="$HOME/.config/tmux/plugins/tpm"
   if have tmux; then
     [[ -d $tpm ]] || git clone --depth 1 https://github.com/tmux-plugins/tpm "$tpm"

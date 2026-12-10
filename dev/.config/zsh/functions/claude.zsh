@@ -2,9 +2,11 @@
 
 # Claude Code account handling.
 #
-# Plain `claude` follows ~/.claude, the same profile selected for Claude
-# Desktop. `claude-personal` and `claude-bethel` are explicit one-off overrides
-# that do not change the desktop selection.
+# A profile is any ~/.claude-<name> directory. Plain `claude` follows
+# ~/.claude, the same profile selected for Claude Desktop. Each profile also
+# gets a `claude-<name>` command, a one-off override that does not change the
+# desktop selection. Profiles other than personal come from private setups,
+# so none are named here.
 #
 # Claude Desktop writes its own Claude Code sessions under ~/.claude and has no
 # way to be told otherwise. The macOS package's claude-desktop.zsh symlinks it
@@ -20,18 +22,35 @@ _claude_confirm() {
   [[ "$reply" == [yY] ]]
 }
 
-# Prompts for one of "personal" / "bethel". $1 is a symlink whose target is
-# marked "(current)" in the menu -- omit it where nothing is linked and there
-# is no current profile to speak of. $2 skips the prompt entirely, giving
-# callers a non-interactive form for free.
+# Names of the profiles on this machine: ~/.claude-personal -> personal.
+_claude_profiles() {
+  local dir
+  for dir in "$HOME"/.claude-*(N/); do
+    dir="${dir:t}"
+    print "${dir#.claude-}"
+  done
+}
+
+# Prompts for one of the profiles. $1 is a symlink whose target is marked
+# "(current)" in the menu -- omit it where nothing is linked and there is no
+# current profile to speak of. $2 skips the prompt entirely, giving callers a
+# non-interactive form for free.
 _claude_pick_profile() {
   local link="$1" preset="$2"
+  local -a profiles=(${(f)"$(_claude_profiles)"})
+
+  if (( ! $#profiles )); then
+    print -u2 "claude: no profiles found (expected ~/.claude-<name> directories)"
+    return 1
+  fi
 
   if [[ -n "$preset" ]]; then
-    case "$preset" in
-      personal|bethel) print "$preset"; return 0 ;;
-      *) print -u2 "claude: unknown profile '$preset' (expected personal or bethel)"; return 1 ;;
-    esac
+    if (( ${profiles[(Ie)$preset]} )); then
+      print "$preset"
+      return 0
+    fi
+    print -u2 "claude: unknown profile '$preset' (expected one of: ${(j:, :)profiles})"
+    return 1
   fi
 
   # readlink is only meaningful on a symlink; anything else has no current profile
@@ -40,7 +59,7 @@ _claude_pick_profile() {
 
   local choice
   choice=$(
-    for profile in personal bethel; do
+    for profile in $profiles; do
       # Match against the tail of the link target so this works for both
       # ~/.claude -> .claude-personal and .../Claude -> Claude-Personal
       if [[ -n "$current" && "${current:l}" == *"$profile" ]]; then
@@ -82,7 +101,7 @@ _claude_link_profile() {
 }
 
 if (( $+commands[claude] )); then
-  # Keep the three entry points consistent and forward every argument unchanged.
+  # Keep every entry point consistent and forward every argument unchanged.
   _claude_run_profile() {
     local config_dir="$1"
     shift
@@ -93,16 +112,17 @@ if (( $+commands[claude] )); then
     _claude_run_profile "$HOME/.claude" "$@"
   }
 
-  claude-personal() {
-    _claude_run_profile "$HOME/.claude-personal" "$@"
-  }
-
-  claude-bethel() {
-    _claude_run_profile "$HOME/.claude-bethel" "$@"
+  # One claude-<name> per profile directory present when the shell starts.
+  () {
+    local name
+    for name in ${(f)"$(_claude_profiles)"}; do
+      [[ "$name" =~ '^[a-z0-9_-]+$' ]] || continue
+      functions[claude-$name]="_claude_run_profile ${(q):-$HOME/.claude-$name} \"\$@\""
+    done
   }
 fi
 
-# howto <plain-English request> -- ask Haiku (always the personal account) for
+# howto <plain-English request> -- ask Haiku (the personal account) for
 # a single shell command, copy it to the clipboard, and print it. Never runs it.
 if (( $+commands[claude] )); then
   howto() {
@@ -119,8 +139,12 @@ Reply with ONLY the command: no explanation, no markdown, no code fences, no \
 leading \$. Prefer a single line; chain with && or pipes if needed. If the \
 request is ambiguous, pick the most common interpretation."
 
+    # The personal account when this machine has it, else the default profile.
+    local config_dir="$HOME/.claude-personal"
+    [[ -d "$config_dir" ]] || config_dir="$HOME/.claude"
+
     local cmd
-    cmd="$(CLAUDE_CONFIG_DIR="$HOME/.claude-personal" command claude -p "$*" \
+    cmd="$(CLAUDE_CONFIG_DIR="$config_dir" command claude -p "$*" \
       --model haiku \
       --system-prompt "$system_prompt" \
       --tools "" \

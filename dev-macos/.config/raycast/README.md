@@ -19,6 +19,7 @@ extension API tokens.
    `~/.config/raycast/scripts`.
 2. **Snippets:** run *Import Snippets* and pick `~/.config/raycast/snippets.json`.
 3. **Quicklinks:** run *Import Quicklinks* and pick `~/.config/raycast/quicklinks.json`.
+   A private setup can ship its own quicklinks file; import it the same way.
 4. Sign in and turn on **Cloud Sync** for everything else.
 
 Snippet and quicklink imports are one-way. Edit the JSON here and re-import it;
@@ -51,17 +52,14 @@ Quicklink tags come from this list, so filtering by tag stays predictable:
 
 | Tag | Use for |
 | --- | --- |
-| `bethel` | Bethel-internal sites |
 | `git` | Anything on a git host |
 | `repo` | Links that open or list repositories |
-| `gitlab` | Bethel GitLab links |
 | `code` | Repos, code search, and code review |
 | `review` | Pull or merge requests waiting on you |
 | `docs` | Documentation sites |
 | `search` | Links that take a search query |
-| `ai` | AI answers (Claude, Sourcebot Ask) |
+| `ai` | AI answers |
 | `people` | Finding people |
-| `directory` | Bethel Directory |
 | `web` | Web platform and frontend docs |
 | `dotnet`, `auth` | .NET and identity docs |
 | `infra` | Infrastructure docs (Terraform) |

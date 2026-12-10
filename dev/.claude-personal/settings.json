@@ -7,8 +7,7 @@
   "statusLine": {
     "type": "command",
     "command": "bunx -y ccstatusline@latest",
-    "padding": 0,
-    "refreshInterval": 10
+    "padding": 0
   },
   "enabledPlugins": {
     "pstack@pstack-claude": true,
@@ -31,6 +30,7 @@
     }
   },
   "effortLevel": "medium",
+  "voiceEnabled": true,
   "voice": {
     "enabled": true,
     "mode": "hold"
@@ -38,6 +38,5 @@
   "theme": "auto",
   "editorMode": "vim",
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "voiceEnabled": true
+  "agentPushNotifEnabled": true
 }

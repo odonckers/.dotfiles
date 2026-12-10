@@ -20,3 +20,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 [[ -f $HOME/.zshenv.linux ]] && source $HOME/.zshenv.linux
 [[ -f $HOME/.zshenv.macos ]] && source $HOME/.zshenv.macos
 [[ -f $HOME/.zshenv.local ]] && source $HOME/.zshenv.local
+
+# Drop-in env from other setups (for example a private work repo).
+for f in $XDG_CONFIG_HOME/zsh/env.d/*.zsh(N); do source $f; done
+unset f

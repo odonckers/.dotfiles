@@ -47,3 +47,7 @@ source $XDG_CONFIG_HOME/zsh/functions/dev.zsh
 [[ -f $HOME/.zshrc.linux ]] && source $HOME/.zshrc.linux
 [[ -f $HOME/.zshrc.macos ]] && source $HOME/.zshrc.macos
 [[ -f $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
+
+# Drop-in shell config from other setups (for example a private work repo).
+for f in $XDG_CONFIG_HOME/zsh/rc.d/*.zsh(N); do source $f; done
+unset f

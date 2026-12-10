@@ -14,10 +14,12 @@
     "docker/tap",
     "hashicorp/tap",
     "jetbrains/utils",
-    "jstkdng/programs"
+    "jstkdng/programs",
+    "rive-app/tap"
   ],
   "trustedcasks": [
     "anomalyco/tap/spaceman",
-    "docker/tap/sbx"
+    "docker/tap/sbx",
+    "rive-app/tap/rive-cli"
   ]
 }

@@ -7,6 +7,7 @@ tap "jetbrains/utils", "https://github.com/JetBrains/homebrew-utils", trusted: t
 tap "jstkdng/programs", trusted: true
 tap "k1low/tap", trusted: true if OS.mac?
 tap "michael-denyer/tap", trusted: true
+tap "rive-app/tap", trusted: true if OS.mac?
 tap "scarce/taps", trusted: true
 # Browser automation CLI for AI agents
 brew "agent-browser"
@@ -140,14 +141,18 @@ brew "hashicorp/tap/vault"
 brew "jetbrains/utils/kotlin-lsp", trusted: true if OS.mac?
 # Drop in replacement for ueberzug written in C++
 brew "jstkdng/programs/ueberzugpp"
-# Password manager that keeps all passwords secure behind one password
+# Cursor agent in the terminal
 cask "cursor-cli" if OS.mac?
+# Launcher and productivity tool
 cask "raycast" if OS.mac?
+# Password manager that keeps all passwords secure behind one password
 cask "1password" if OS.mac?
 # Command-line interface for 1Password
 cask "1password-cli" if OS.mac?
 # Tools for building Android applications
 cask "android-studio" if OS.mac?
+# Google Antigravity agent in the terminal
+cask "antigravity-cli" if OS.mac?
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt" if OS.mac?
 # Anthropic's official Claude AI desktop app
@@ -188,6 +193,10 @@ cask "lattice" if OS.mac?
 cask "notion" if OS.mac?
 # Tiling window manager with stable logical windows
 cask "anomalyco/tap/spaceman" if OS.mac?
+# Design tool that creates functional graphics
+cask "rive" if OS.mac?
+# Command-line tools for Rive
+cask "rive-app/tap/rive-cli", trusted: true if OS.mac?
 # Minimal GUI for AI code agents
 cask "t3-code" if OS.mac?
 # Terminal-based web browser
@@ -202,7 +211,6 @@ cask "steam" if OS.mac?
 cask "tailscale-app" if OS.mac?
 # Virtual machines UI using QEMU
 cask "utm" if OS.mac?
-# Open-source code editor
 # Open-source code editor
 cask "visual-studio-code@insiders" if OS.mac?
 # Native desktop client for WhatsApp
@@ -221,8 +229,6 @@ uv "specify-cli", source: "git+https://github.com/github/spec-kit.git"
 npm "@angular/cli"
 npm "@angular/language-server"
 npm "@anthropic-ai/sandbox-runtime"
-npm "@apps/cli"
-npm "@apps/jetpack"
 npm "@fission-ai/openspec"
 npm "@openai/codex" if OS.linux?
 npm "@playwright/cli"

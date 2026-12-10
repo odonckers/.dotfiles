@@ -95,13 +95,32 @@ ensure_brew() {
   load_brew
 }
 
+# Use Homebrew's zsh on macOS and any zsh on Linux.
+set_login_shell() {
+  local zsh current
+  have zsh || return 0
+  zsh=$(command -v zsh)
+  if [[ "$OS" == Darwin ]]; then
+    current=$(dscl . -read "$HOME" UserShell | awk '{print $2}')
+    [[ $current == "$zsh" ]] && return 0
+    grep -qx "$zsh" /etc/shells || echo "$zsh" | sudo tee -a /etc/shells >/dev/null ||
+      { warn "Could not add $zsh to /etc/shells."; return 0; }
+    chsh -s "$zsh" || warn "Could not set $zsh as login shell."
+  elif [[ "$(basename "${SHELL:-}")" != zsh ]]; then
+    sudo_ chsh -s "$zsh" "$(id -un)" || warn "Could not set zsh as login shell."
+  fi
+}
+
 install_tools() {
   ensure_brew || return 1
+  # The Brewfile's uv entries need uv first.
+  "$INSTALLERS/uv.sh" || warn "uv installer failed."
+  export PATH="$HOME/.local/bin:$PATH"
   say "Installing Homebrew packages"
   brew bundle --file="$BREWFILE" || warn "Some Homebrew packages failed. Rerun to retry."
 
   local f
-  for f in oh-my-zsh uv rustup aspire; do
+  for f in oh-my-zsh rustup aspire; do
     "$INSTALLERS/$f.sh" || warn "$f installer failed."
   done
   if [[ "$OS" == Darwin ]]; then
@@ -120,9 +139,7 @@ install_tools() {
     "$tpm/bin/install_plugins" || warn "tmux plugins failed."
   fi
 
-  if [[ "$OS" == Linux ]] && have zsh && [[ "$(basename "${SHELL:-}")" != zsh ]]; then
-    sudo_ chsh -s "$(command -v zsh)" "$(id -un)" || warn "Could not set zsh as login shell."
-  fi
+  set_login_shell
   if $mac_defaults && [[ "$OS" == Darwin ]]; then bash "$DOTFILES_DIR/macos/.setup.sh"; fi
 }
 

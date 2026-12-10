@@ -10,7 +10,7 @@ if [ -d "$NETCOREDBG_DIR/.git" ]; then
   git reset --hard origin/master
   git clean -xdf
 else
-  git clone git@github.com:Samsung/netcoredbg.git "$NETCOREDBG_DIR"
+  git clone https://github.com/Samsung/netcoredbg.git "$NETCOREDBG_DIR"
   cd "$NETCOREDBG_DIR"
 fi
 

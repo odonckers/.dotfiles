@@ -5,6 +5,8 @@ if command -v aws &>/dev/null; then
 else
   echo "🚀 Installing AWS CLI..."
 
-  curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
-  sudo installer -pkg AWSCLIV2.pkg -target /
+  pkg="$(mktemp -d)/AWSCLIV2.pkg"
+  curl -fsSL "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "$pkg"
+  sudo installer -pkg "$pkg" -target /
+  rm -rf "$(dirname "$pkg")"
 fi

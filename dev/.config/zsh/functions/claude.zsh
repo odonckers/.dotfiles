@@ -5,8 +5,9 @@
 # A profile is any ~/.claude-<name> directory. Plain `claude` follows
 # ~/.claude, the same profile selected for Claude Desktop. Each profile also
 # gets a `claude-<name>` command, a one-off override that does not change the
-# desktop selection. Profiles other than personal come from private setups,
-# so none are named here.
+# desktop selection. On macOS, `claude-<name>-link` changes that selection.
+# Profiles other than personal come from private setups, so none are named
+# here.
 #
 # Claude Desktop writes its own Claude Code sessions under ~/.claude and has no
 # way to be told otherwise. The macOS package's claude-desktop.zsh symlinks it
@@ -23,55 +24,15 @@ _claude_confirm() {
 }
 
 # Names of the profiles on this machine: ~/.claude-personal -> personal.
+# Only names that are safe to splice into a function name are listed.
 _claude_profiles() {
-  local dir
+  local dir name
   for dir in "$HOME"/.claude-*(N/); do
-    dir="${dir:t}"
-    print "${dir#.claude-}"
+    name="${dir:t}"
+    name="${name#.claude-}"
+    [[ "$name" =~ '^[a-z0-9_-]+$' ]] || continue
+    print "$name"
   done
-}
-
-# Prompts for one of the profiles. $1 is a symlink whose target is marked
-# "(current)" in the menu -- omit it where nothing is linked and there is no
-# current profile to speak of. $2 skips the prompt entirely, giving callers a
-# non-interactive form for free.
-_claude_pick_profile() {
-  local link="$1" preset="$2"
-  local -a profiles=(${(f)"$(_claude_profiles)"})
-
-  if (( ! $#profiles )); then
-    print -u2 "claude: no profiles found (expected ~/.claude-<name> directories)"
-    return 1
-  fi
-
-  if [[ -n "$preset" ]]; then
-    if (( ${profiles[(Ie)$preset]} )); then
-      print "$preset"
-      return 0
-    fi
-    print -u2 "claude: unknown profile '$preset' (expected one of: ${(j:, :)profiles})"
-    return 1
-  fi
-
-  # readlink is only meaningful on a symlink; anything else has no current profile
-  local current=""
-  [[ -L "$link" ]] && current="${$(readlink "$link"):t}"
-
-  local choice
-  choice=$(
-    for profile in $profiles; do
-      # Match against the tail of the link target so this works for both
-      # ~/.claude -> .claude-personal and .../Claude -> Claude-Personal
-      if [[ -n "$current" && "${current:l}" == *"$profile" ]]; then
-        print "$profile (current)"
-      else
-        print "$profile"
-      fi
-    done | fzf --prompt="Select Claude profile > " --height=~10 --layout=reverse
-  )
-
-  [[ -z "$choice" ]] && { print -u2 "claude: no selection made"; return 1 }
-  print "${choice%% *}"
 }
 
 # Points $1 (the default path) at $2, a profile directory sitting beside it.
@@ -116,7 +77,6 @@ if (( $+commands[claude] )); then
   () {
     local name
     for name in ${(f)"$(_claude_profiles)"}; do
-      [[ "$name" =~ '^[a-z0-9_-]+$' ]] || continue
       functions[claude-$name]="_claude_run_profile ${(q):-$HOME/.claude-$name} \"\$@\""
     done
   }

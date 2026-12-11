@@ -36,12 +36,9 @@ _claude_desktop_quit() {
   done
 }
 
-claude-set-desktop-profile() {
-  local support="$HOME/Library/Application Support"
-
-  # Picked before anything is quit, so backing out of the picker costs nothing
-  local choice
-  choice=$(_claude_pick_profile "$support/Claude" "$1") || return 1
+# Points Claude Desktop and ~/.claude at profile $1.
+_claude_desktop_link() {
+  local choice="$1" support="$HOME/Library/Application Support"
 
   # (C) title-cases each word: personal -> Personal, matching Claude-Personal
   local app_profile="Claude-${(C)choice}" cli_profile=".claude-$choice"
@@ -73,4 +70,13 @@ claude-set-desktop-profile() {
     print "claude: reopening Claude Desktop..."
     open -a "Claude"
   fi
+}
+
+# One claude-<name>-link per profile directory present when the shell starts,
+# beside the claude-<name> that claude.zsh defines.
+() {
+  local name
+  for name in ${(f)"$(_claude_profiles)"}; do
+    functions[claude-$name-link]="_claude_desktop_link ${(q)name}"
+  done
 }

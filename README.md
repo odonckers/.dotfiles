@@ -64,8 +64,8 @@ A few useful stops on the tour:
 ## Claude Code profiles
 
 Each `~/.claude-<name>` directory is a Claude Code profile. `claude-<name>` runs
-Claude Code with that profile, and `claude-set-desktop-profile` points
-`~/.claude` and Claude Desktop at one. Only the personal profile lives here,
+Claude Code with that profile, and on macOS `claude-<name>-link` points
+`~/.claude` and Claude Desktop at it. Only the personal profile lives here,
 in [`dev/.claude-personal`](dev/.claude-personal). Other profiles come from
 their own private setups, so this repo never names them.
 

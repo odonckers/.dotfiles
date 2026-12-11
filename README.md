@@ -46,7 +46,7 @@ it owns beneath the home directory.
 | --- | --- |
 | [`dev`](dev) | Shared shell setup, `dots`, editors, terminals, tmux, and command-line tools |
 | [`dev-macos`](dev-macos) | macOS development settings, Homebrew, and installers |
-| [`desktop-macos`](desktop-macos) | Karabiner and other macOS desktop behavior |
+| [`desktop-macos`](desktop-macos) | Karabiner, Spaceman, and other macOS desktop behavior |
 | [`dev-linux`](dev-linux) | Linux-specific shell and terminal settings |
 | [`desktop-linux`](desktop-linux) | Sway, Waybar, Wofi, and the Linux desktop environment |
 | [`macos`](macos) | `.setup.sh`, the macOS `defaults` settings. Not a Stow package; `install.sh --macos-defaults` runs it |

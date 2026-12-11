@@ -1,0 +1,136 @@
+# Spaceman configuration.
+#
+# Displays, left to right:
+#   left   2560x1440 external   3314DAFA-...  workspaces 1-2   browser, Notion
+#   centre built-in Retina      main          workspaces 3-5   Claude, Rex, Spotify
+#   right  2560x1440 external   D58B5804-...  workspaces 6-10  calendar, mail, meetings
+#
+# A workspace pinned to an external display falls back to the main display
+# when that display is unplugged, so the laptop alone still has all ten.
+version = 1
+
+[settings]
+trackpad_swipe_threshold = 6
+single_window_max_width = 1920
+hud_style = "layouts"
+
+[settings.gaps]
+inner = 12
+top = 16
+bottom = 16
+left = 16
+right = 16
+
+[labs]
+swipe_scrub = true
+scratchpad = true
+
+# ---- Left display ------------------------------------------------------
+
+[[rules]]
+bundle_id = "com.ardia.browser"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "notion.id"
+action = "route"
+workspace = 2
+
+# ---- Built-in display --------------------------------------------------
+
+[[rules]]
+bundle_id = "com.anthropic.claudefordesktop"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = 4
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = 5
+
+# ---- Right display -----------------------------------------------------
+
+[[rules]]
+bundle_id = "com.apple.iCal"
+action = "route"
+workspace = 8
+
+[[rules]]
+bundle_id = "com.todoist.mac.Todoist"
+action = "route"
+workspace = 8
+
+[[rules]]
+bundle_id = "com.apple.mail"
+action = "route"
+workspace = 9
+
+[[rules]]
+bundle_id = "com.microsoft.teams2"
+action = "route"
+workspace = 10
+
+[[rules]]
+bundle_id = "us.zoom.xos"
+action = "route"
+workspace = 10
+
+# ---- Floating, on whichever workspace they open ------------------------
+
+[[rules]]
+bundle_id = "com.apple.MobileSMS"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.TestFlight"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.AppStore"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.ActivityMonitor"
+action = "float"
+
+# ---- Workspace placement -----------------------------------------------
+# 3-5 use the default, "main". 6-10 are pinned by UUID because "secondary"
+# is ambiguous with two external displays.
+
+[[workspaces]]
+workspace = 1
+monitor = "3314DAFA-633F-45CC-B472-475C50958067"
+
+[[workspaces]]
+workspace = 2
+monitor = "3314DAFA-633F-45CC-B472-475C50958067"
+
+[[workspaces]]
+workspace = 6
+monitor = "D58B5804-3FD0-4ADA-A892-2E42DFEA2693"
+
+[[workspaces]]
+workspace = 7
+monitor = "D58B5804-3FD0-4ADA-A892-2E42DFEA2693"
+
+[[workspaces]]
+workspace = 8
+monitor = "D58B5804-3FD0-4ADA-A892-2E42DFEA2693"
+
+[[workspaces]]
+workspace = 9
+monitor = "D58B5804-3FD0-4ADA-A892-2E42DFEA2693"
+
+[[workspaces]]
+workspace = 10
+monitor = "D58B5804-3FD0-4ADA-A892-2E42DFEA2693"

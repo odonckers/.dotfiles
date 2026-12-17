@@ -73,8 +73,9 @@ Skills that should be in more than one profile are copied into each profile,
 not linked across profiles. The personal copies are in
 `dev/.claude-personal/skills`. `dots doctor` reports a copy that differs from
 another profile's copy, or from the skill a Homebrew cask ships. When it does,
-copy the newer `SKILL.md` over the old ones. Plugins, such as pstack, are
-enabled per profile in each `settings.json`.
+copy the newer `SKILL.md` over the old ones. Plugins, such as pstack and
+[`owen`](https://github.com/odonckers/conventions) (`/owen-mode`), are enabled
+per profile in each `settings.json`.
 
 ## Private add-ons
 

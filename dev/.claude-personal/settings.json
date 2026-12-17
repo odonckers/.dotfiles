@@ -26,7 +26,8 @@
     "pstack@pstack-claude": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "daymade-skill@daymade-skills": true,
-    "lua-lsp@claude-plugins-official": true
+    "lua-lsp@claude-plugins-official": true,
+    "owen@odonckers": true
   },
   "extraKnownMarketplaces": {
     "pstack-claude": {
@@ -39,6 +40,12 @@
       "source": {
         "source": "git",
         "url": "https://github.com/daymade/claude-code-skills.git"
+      }
+    },
+    "odonckers": {
+      "source": {
+        "source": "github",
+        "repo": "odonckers/conventions"
       }
     }
   },

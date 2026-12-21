@@ -24,3 +24,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # Drop-in env from other setups (for example a private work repo).
 for f in $XDG_CONFIG_HOME/zsh/env.d/*.zsh(N); do source $f; done
 unset f
+
+if [[ -f "$XDG_CONFIG_HOME/vite-plus/env" ]]; then
+  source "$XDG_CONFIG_HOME/vite-plus/env"
+fi

@@ -2,7 +2,7 @@
 
 My shared shell, development, and desktop setup for macOS and Linux. The main
 way into the repository is `dots`, a small command for keeping the installed
-dotfiles linked.
+dotfiles in sync.
 
 ## Start with `dots`
 
@@ -13,9 +13,9 @@ dots sync
 ```
 
 It selects the packages for the current operating system and refreshes the
-links into your home directory. Reload the shell if the command asks you to.
+links and copies in your home directory. Reload the shell if the command asks you to.
 
-Preview the restow and report conflicts without changing anything:
+Preview the sync and report conflicts without changing anything:
 
 ```sh
 dots check
@@ -27,9 +27,24 @@ Report drift between the machine and the repo, also without changing anything:
 dots doctor
 ```
 
-It checks that every tracked file is linked, lists dangling symlinks, compares
+It checks that tracked links and copies match the repo, lists dangling symlinks, compares
 installed Homebrew packages with the Brewfile, and compares the copies of
 skills shared between Claude profiles.
+
+## Files that need real copies
+
+The files under [`copies/`](copies) are the copy list. Each path mirrors your
+home directory on every machine. For example, Codex skips individual symlinks
+when loading rules, so `copies/.codex/rules/rex.rules` installs as a regular
+file at `~/.codex/rules/rex.rules`. This rule allows all `rex` commands
+outside the Codex sandbox. Restart Codex after changing rules.
+
+Add a file under `copies/` and keep the same path out of the Stow packages.
+Run `dots check` to preview changes, then `dots sync` to install them.
+**Sync overwrites local edits** and replaces file symlinks. Edit the repo
+copy and commit it to share changes across machines. New copies are private
+(mode `0600`). Parent directories must be real directories. Removing a file from
+`copies/` leaves the installed copy in place.
 
 ## Edit LaTeX
 
@@ -121,7 +136,7 @@ tracked.
 ## New machine or Coder workspace
 
 `install.sh` does the whole setup and is safe to run again. It links the
-packages (moving any file that is in the way to `~/.dotfiles-backup`), then
+packages (backing up Stow conflicts under `~/.dotfiles-backup`), syncs copies, then
 installs tools from the Brewfile and `dev-macos/Installers`.
 
 ```sh
@@ -139,21 +154,13 @@ Workspaces skip `desktop-linux`.
 ## First install
 
 Install [GNU Stow](https://www.gnu.org/software/stow/), clone the repository,
-then link the packages for the machine once:
+then run the installer in link-only mode to set up links and copies without
+installing the other tools.
 
 ```sh
 git clone https://github.com/odonckers/.dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-
-# macOS
-stow -t ~ dev dev-macos desktop-macos
-
-# Linux
-stow -t ~ dev dev-linux desktop-linux
+~/.dotfiles/install.sh --link-only
 ```
-
-After that first install, use `dots sync` instead of choosing the packages by
-hand.
 
 ## Keeping it in sync
 

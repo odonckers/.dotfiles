@@ -9,11 +9,11 @@ usage() {
   printf '%s\n' \
     'Usage: dots <command>' \
     '' \
-    'Keep the dotfiles checkout stowed into the home directory.' \
+    'Sync dotfile links and regular copies into the home directory.' \
     '' \
     'Commands:' \
-    '  sync    Restow the packages for this machine' \
-    '  check   Preview the restow and report conflicts without changing anything' \
+    '  sync    Restow packages and refresh regular files from copies/' \
+    '  check   Preview links and copies and report conflicts without changing anything' \
     '  doctor  Report drift between this machine and the dotfiles (changes nothing)' \
     '  help    Show this help menu'
 }
@@ -40,11 +40,55 @@ machine_packages() {
   esac
 }
 
+# Keep copy parents as real directories so Stow cannot fold them into links.
+manage_copies() {
+  local action=$1 root="$DOTFILES_DIR/copies" src rel dest parent rest tmp pkg
+  [[ -d $root ]] || return 0
+  while IFS= read -r -d '' src; do
+    rel=${src#"$root/"}
+    dest="$HOME/$rel"
+    for pkg in $(machine_packages); do
+      [[ ! -e $DOTFILES_DIR/$pkg/$rel && ! -L $DOTFILES_DIR/$pkg/$rel ]] ||
+        die "both linked and copied: ~/$rel"
+    done
+    parent=$HOME
+    rest=$rel
+    while [[ $rest == */* ]]; do
+      parent="$parent/${rest%%/*}"
+      [[ ! -L $parent && ( ! -e $parent || -d $parent ) ]] ||
+        die "copy needs a real directory: $parent"
+      rest=${rest#*/}
+    done
+    [[ ! -e $dest || -f $dest ]] || die "cannot replace $dest with a file"
+    if [[ $action == prepare ]]; then
+      mkdir -p "$parent"
+      continue
+    fi
+    if [[ -f $dest && ! -L $dest ]] && cmp -s "$src" "$dest"; then
+      continue
+    fi
+    case $action in
+      check) printf 'Would copy ~/%s\n' "$rel" ;;
+      doctor) printf 'missing or changed copy ~/%s\n' "$rel" ;;
+      sync)
+        tmp=$(mktemp "$parent/.dots.XXXXXXXX")
+        if ! cat "$src" >"$tmp" || ! mv -f "$tmp" "$dest"; then
+          rm -f "$tmp"
+          die "could not copy ~/$rel"
+        fi
+        printf 'Copied ~/%s\n' "$rel"
+        ;;
+    esac
+  done < <(find "$root" -type f ! -name .DS_Store -print0)
+}
+
 dots_sync() {
   local packages
   require_command stow
   packages=($(machine_packages))
+  manage_copies prepare
   stow --restow -d "$DOTFILES_DIR" -t "$HOME" "${packages[@]}"
+  manage_copies sync
   printf 'Synced %s.\n' "${packages[*]}"
   printf 'Reload the current shell to pick up startup changes: exec zsh\n'
 }
@@ -53,6 +97,7 @@ dots_check() {
   local packages
   require_command stow
   packages=($(machine_packages))
+  manage_copies check
   stow --no --restow -d "$DOTFILES_DIR" -t "$HOME" "${packages[@]}" ||
     die "stow reported conflicts"
   printf 'Dotfiles can be stowed cleanly.\n'
@@ -128,6 +173,7 @@ check_skills() {
 
 dots_doctor() {
   require_command git
+  report "regular files match copies/" manage_copies doctor
   report "tracked files are linked" check_links
   report "no dangling symlinks" check_dangling
   report "Brewfile matches installed packages" check_brew

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -eu
+
+usage="Usage: texedit [--inline] document.tex"
+inline=false
+if [[ ${1:-} == --inline ]]; then inline=true; shift; fi
+if [[ ${1:-} == --help ]]; then echo "$usage"; exit 0; fi
+if [[ $# != 1 || $1 != *.tex || ! -f $1 ]]; then echo "$usage" >&2; exit 2; fi
+for tool in nvim latexmk; do
+  command -v "$tool" >/dev/null || { echo "texedit requires $tool" >&2; exit 1; }
+done
+if $inline; then
+  [[ -n ${REX_BLOCK:-} ]] || { echo "Run --inline from a Rex terminal." >&2; exit 1; }
+  for tool in rex texpreview pdfinfo pdftoppm chafa; do
+    command -v "$tool" >/dev/null || { echo "--inline requires $tool" >&2; exit 1; }
+  done
+  export TEXEDIT_INLINE=1
+fi
+
+cd -- "$(dirname -- "$1")"
+for tree in "$PWD/dist/texmf" "$PWD/../dist/texmf"; do
+  if [[ -d $tree ]]; then
+    export TEXEDIT_DIST=1
+    export TEXMFHOME="$tree${TEXMFHOME:+:$TEXMFHOME}"
+    export TEXFONTMAPS="$tree/fonts/map//:${TEXFONTMAPS:-}"
+    break
+  fi
+done
+files=("./${1##*/}")
+if [[ ${1##*/} == resume-*.tex && -f blocks.tex ]]; then files+=(blocks.tex); fi
+exec nvim +VimtexCompile -- "${files[@]}"

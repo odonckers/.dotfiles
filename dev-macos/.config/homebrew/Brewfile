@@ -107,6 +107,10 @@ brew "sevenzip"
 brew "stow"
 # Opinionated Lua code formatter
 brew "stylua"
+# Keep an existing system TeX Live or MacTeX installation.
+brew "texlive" unless File.executable?("/Library/TeX/texbin/latexmk") || File.executable?("/usr/bin/latexmk")
+# Live PDF preview and SyncTeX
+cask "skim" if OS.mac?
 # Terminal multiplexer
 brew "tmux"
 # Manage complex tmux sessions easily

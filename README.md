@@ -31,6 +31,34 @@ It checks that every tracked file is linked, lists dangling symlinks, compares
 installed Homebrew packages with the Brewfile, and compares the copies of
 skills shared between Claude profiles.
 
+## Edit LaTeX
+
+Run `texedit paper.tex` on the main document. VimTeX starts latexmk, which
+rebuilds the PDF when you save the main file or an included file. In a résumé
+checkout, `resume web-platform` opens `resume-web-platform.tex` and adds
+`blocks.tex` to the argument list. Use `:next` and `:previous` to switch.
+The launcher uses a local `dist/texmf` font tree in the document directory
+or its parent when present and puts those builds in `dist/`.
+
+On macOS, Skim opens after compilation. On Linux, VimTeX uses Zathura when
+installed or the system PDF viewer. In Neovim, use `\ll` to toggle the build,
+`\le` for errors and `\lv` to jump to the PDF with a SyncTeX viewer.
+For inverse search in Skim, choose Settings → Sync → Custom. Set Command to
+the path from `command -v nvim` and Arguments to
+`--headless -c "VimtexInverseSearch %line '%file'"`. Shift-Command-click text
+in the PDF to jump back to Neovim.
+
+For a Kitty graphics preview in a second Rex pane, run
+`texedit --inline paper.tex` or `resume web-platform --inline` from a Rex shell.
+Use `n` and `p` in the preview to turn pages and `q` to close it.
+Quitting the editor also closes the preview.
+
+On an existing machine, run `dots sync` and
+`brew bundle --file="$HOME/.dotfiles/dev-macos/.config/homebrew/Brewfile"`.
+The shared Brewfile supplies TeX Live if system latexmk is absent, Skim on
+macOS, Poppler and Chafa. Install Rex separately for inline previews.
+Accept Neovim’s VimTeX installation prompt on first launch.
+
 ## Appearance
 
 There is no shared theme layer. Ghostty, tmux, Neovim, and the other tools use

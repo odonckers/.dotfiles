@@ -99,6 +99,7 @@ vim.pack.add({
 
     -- editing
     gh('nvim-mini/mini.surround'),
+    gh('lervag/vimtex'),
 
     -- filetree
     { src = gh('nvim-neo-tree/neo-tree.nvim'), version = 'v3.x' },

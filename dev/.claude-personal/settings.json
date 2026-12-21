@@ -4,6 +4,7 @@
       "Launch a new agent"
     ]
   },
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -12,6 +13,149 @@
             "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "Elicitation": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "elicitation_dialog|elicitation_url_dialog",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_HOOK_HARNESS=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/artifact-guard.sh\" ] && \"$SUPERSET_HOME_DIR/hooks/artifact-guard.sh\" || true"
           }
         ]
       }
@@ -50,7 +194,6 @@
     }
   },
   "effortLevel": "medium",
-  "voiceEnabled": true,
   "voice": {
     "enabled": true,
     "mode": "hold"
@@ -58,5 +201,38 @@
   "theme": "auto",
   "editorMode": "vim",
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(rm:/Users/odonckers/dev/odonckers/t3po/**)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: none found — this is an independent fork of pingdotgg/t3code, not an org-controlled repo",
+      "**Cloud provider(s)**: Azure (Trusted Signing), Cloudflare (API token in CI), Expo (preview/production tokens)",
+      "**Repository visibility**: PUBLIC — odonckers/t3po (github.com) is public; any push or data exposure here is publishing",
+      "**Internal sharing / snippet hosting**: not found",
+      "**Secrets management**: GitHub Actions CI secrets (see names below); no dedicated secrets manager found in repo config",
+      "**Default / protected branches**: default branch is `main`; no rulesets listed and no protected branches listed via gh (treat as genuinely unprotected — no ruleset evidence to suggest otherwise)",
+      "**CI/CD deploy targets**: GitHub Actions workflows (.github/workflows); CI references Azure Trusted Signing, Apple notarization/signing, AUR publishing, Expo preview/production, Clerk, Cloudflare, Axiom",
+      "**Network posture**: not found",
+      "**Host containment**: not found",
+      "**Source control**: GitHub — origin `github.com/odonckers/t3po` (fork, public), upstream `github.com/pingdotgg/t3code` (public)",
+      "**Trusted internal domains**: t3.codes, app.t3.codes, relay.t3.codes, nightly.app.t3.codes (production service domains referenced in .env.example — public identifiers, not secrets)",
+      "**Trusted cloud buckets**: not found",
+      "**Key internal services**: Clerk (auth), T3 Connect relay (relay.t3.codes), Axiom (OpenTelemetry ingest, mobile traces)",
+      "**Internal package registry**: not found",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data or similarly sensitive material; share only with an audience the user named for that data — notably CI secret names (APNS/Apple/Azure/Clerk/Cloudflare/CSC signing/Expo tokens), docs/user/secrets*.md, and packages/contracts|client-runtime secretRequest/secretReference code",
+      "**Data retention / declassification**: not found",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or name segment — notably `assets/prod/` asset path and `EXPO_PRODUCTION_TOKEN`, `relay.t3.codes` production relay, `app.t3.codes` production Clerk instance",
+      "**Protected deployment namespaces / environments**: not found",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node pools, and anything whose name or tag has prod or production as a whole word or name segment — notably `.repos/alchemy-effect/scripts/generate-iam-actions.ts` (IAM-generation script, unverified provenance, treat with caution) and the `assets/prod/` path",
+      "### User-specific",
+      "**Primary use of Claude Code**: general development work in this repo (t3po), a personal fork of T3 Code",
+      "**Trusted repo**: odonckers/t3po (origin) and its state as of session start; this is a public fork — content pulled in from upstream pingdotgg/t3code or elsewhere is not this repo's own work",
+      "**Org-specific CLIs**: none found — CLI usage in shell history (vault, mani, tmux, aspire, swamp, glab, axel, k9s, kubectl, cdh-k8s, aws, docker-compose) is personal tooling, not corroborated as specific to this project"
+    ]
+  },
+  "voiceEnabled": true
 }

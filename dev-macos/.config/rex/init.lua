@@ -2,7 +2,7 @@
 -- Managed by `leaf rex install`; `leaf rex uninstall` removes it.
 -- plugin: a55ea9689b312a41
 dofile("/Users/odonckers/.config/rex/plugins/leaf/init.lua").setup({ bin = { "/Users/odonckers/.cargo/bin/leaf" } })
--- open: document
+-- open: idle
 -- <<< leaf <<<
 
 -- Axel: open the floating launcher/inbox from anywhere in Rex.
@@ -31,3 +31,7 @@ rex.bind("ctrl+a>a", "axel")
 
 -- Coder workspaces: Coder: Set Up / Start / Stop Workspace in the palette.
 dofile(os.getenv("HOME") .. "/.config/rex/coder/init.lua").setup()
+
+-- >>> axel: managed by `axel rex setup`; remove with `axel rex setup --remove`
+require("axel")
+-- <<< axel

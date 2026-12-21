@@ -12,14 +12,10 @@ version = 1
 [settings]
 trackpad_swipe_threshold = 6
 single_window_max_width = 1920
-hud_style = "layouts"
+update_channel = "dev"
 
 [settings.gaps]
-inner = 12
-top = 16
-bottom = 16
-left = 16
-right = 16
+inner = 10
 
 [labs]
 swipe_scrub = true
@@ -35,19 +31,19 @@ workspace = 1
 [[rules]]
 bundle_id = "notion.id"
 action = "route"
-workspace = 2
+workspace = 1
 
 # ---- Built-in display --------------------------------------------------
 
 [[rules]]
 bundle_id = "com.anthropic.claudefordesktop"
 action = "route"
-workspace = 3
+workspace = 2
 
 [[rules]]
 bundle_id = "com.superlogical.rex"
 action = "route"
-workspace = 4
+workspace = 3
 
 [[rules]]
 bundle_id = "com.spotify.client"
@@ -85,7 +81,8 @@ workspace = 10
 
 [[rules]]
 bundle_id = "com.apple.MobileSMS"
-action = "float"
+action = "route"
+workspace = 7
 
 [[rules]]
 bundle_id = "com.apple.finder"
@@ -101,6 +98,30 @@ action = "float"
 
 [[rules]]
 bundle_id = "com.apple.ActivityMonitor"
+action = "float"
+
+[[rules]]
+bundle_id = "net.whatsapp.WhatsApp"
+action = "route"
+workspace = 7
+
+[[rules]]
+bundle_id = "com.openai.codex"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.anthropic.aibo.macOS"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.anysphere.sand"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.apple.FaceTime"
 action = "float"
 
 # ---- Workspace placement -----------------------------------------------

@@ -35,7 +35,7 @@ skills shared between Claude profiles.
 
 Run `texedit paper.tex` on the main document. VimTeX starts latexmk, which
 rebuilds the PDF when you save the main file or an included file. In a résumé
-checkout, `resume web-platform` opens `resume-web-platform.tex` and adds
+checkout, `texedit resume-web-platform.tex` also adds
 `blocks.tex` to the argument list. Use `:next` and `:previous` to switch.
 The launcher uses a local `dist/texmf` font tree in the document directory
 or its parent when present and puts those builds in `dist/`.
@@ -49,7 +49,7 @@ the path from `command -v nvim` and Arguments to
 in the PDF to jump back to Neovim.
 
 For a Kitty graphics preview in a second Rex pane, run
-`texedit --inline paper.tex` or `resume web-platform --inline` from a Rex shell.
+`texedit --inline paper.tex` from a Rex shell.
 Use `n` and `p` in the preview to turn pages and `q` to close it.
 Quitting the editor also closes the preview.
 

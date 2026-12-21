@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-set -eu
-case $# in
-  1) [[ $1 == --help ]] || exec texedit "resume-$1.tex" ;;
-  2) [[ $2 != --inline ]] || exec texedit --inline "resume-$1.tex" ;;
-esac
-echo 'Usage: resume VARIANT [--inline]'
-[[ ${1:-} == --help ]] || exit 2

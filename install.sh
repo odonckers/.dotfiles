@@ -118,6 +118,8 @@ install_tools() {
   export PATH="$HOME/.local/bin:$PATH"
   say "Installing Homebrew packages"
   brew bundle --file="$BREWFILE" || warn "Some Homebrew packages failed. Rerun to retry."
+  # An upgraded dependency (simdjson) can leave node linked to a missing .so, which fails every node hook.
+  if have node && ! node -v >/dev/null 2>&1; then brew reinstall node || warn "node reinstall failed."; fi
 
   local f
   for f in oh-my-zsh rustup aspire; do

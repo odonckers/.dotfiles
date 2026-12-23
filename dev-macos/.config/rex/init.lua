@@ -35,3 +35,13 @@ dofile(os.getenv("HOME") .. "/.config/rex/coder/init.lua").setup()
 -- >>> axel: managed by `axel rex setup`; remove with `axel rex setup --remove`
 require("axel")
 -- <<< axel
+
+-- rex.nvim
+local home = os.getenv("HOME")
+local prompt = loadfile(home .. "/.local/share/nvim/site/pack/core/opt/rex.nvim/rex/prompt.lua")
+if prompt then
+    prompt({ test = "Run Nearest Test", breakpoint = "Toggle Breakpoint" })
+end
+rex.set("resume.trust.nvim", {
+    command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/rex") },
+})

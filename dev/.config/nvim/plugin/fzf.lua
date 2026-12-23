@@ -16,9 +16,26 @@ require('fzf-lua').setup({
     },
 })
 
-vim.keymap.set('n', '<leader><leader>', '<cmd>FzfLua files<cr>', { desc = 'Search files names', silent = true })
-vim.keymap.set('n', '<leader>/', '<cmd>FzfLua live_grep<cr>', { desc = 'Search file contents', silent = true })
-vim.keymap.set('n', '<leader>`', '<cmd>FzfLua marks<cr>', { desc = 'Search marks', silent = true })
-vim.keymap.set('n', '<leader>e', '<cmd>FzfLua oldfiles<cr>', { desc = 'Search old files', silent = true })
-vim.keymap.set('n', '<leader>r', '<cmd>FzfLua resume<cr>', { desc = 'Resume last open FZF', silent = true })
-vim.keymap.set('n', '<leader>bb', '<cmd>FzfLua buffers<cr>', { desc = 'Search open buffers', silent = true })
+local rex = require('rex')
+local function map(key, name, description)
+    local run = function() rex.pick(name) end
+    if not rex.pick or not rex.is_available() then
+        run = '<cmd>FzfLua ' .. (name == 'grep' and 'live_grep' or name) .. '<cr>'
+    end
+    vim.keymap.set('n', key, run, { desc = description, silent = true })
+end
+
+map('<leader><leader>', 'files', 'Find files')
+map('<leader>/', 'grep', 'Search project')
+map('<leader>?', 'live_grep', 'Live grep with preview')
+map('<leader>`', 'marks', 'Jump to mark')
+map('<leader>e', 'oldfiles', 'Recent files')
+map('<leader>r', 'resume', 'Resume picker')
+map('<leader>bb', 'buffers', 'Switch buffer')
+
+if rex.pick and rex.is_available() then
+    map('grr', 'references', 'LSP references')
+    map('gO', 'symbols', 'Document symbols')
+    map('<leader>ws', 'workspace_symbols', 'Workspace symbols')
+    map('<leader>dl', 'diagnostics', 'Project diagnostics')
+end

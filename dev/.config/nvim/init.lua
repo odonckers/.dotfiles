@@ -93,6 +93,7 @@ local gh = function(x) return 'https://github.com/' .. x end
 -- Package spec
 vim.pack.add({
     gh('arborist-ts/arborist.nvim'),
+    { src = gh('odonckers/rex.nvim'), version = vim.version.range('^0.3.0') },
     gh('nvim-mini/mini.icons'),
     gh('folke/which-key.nvim'),
     gh('nvim-lua/plenary.nvim'),
@@ -155,6 +156,28 @@ vim.pack.add({
     gh('igorlfs/nvim-dap-view'),
     gh('theHamsta/nvim-dap-virtual-text'),
 })
+
+local rex = require('rex')
+rex.setup({
+    integrations = true,
+    pickers = { select = true, input = true },
+    palette = {
+        fallback = function(name, query)
+            local fzf = require('fzf-lua')
+            if name == 'grep' or name == 'live_grep' then return fzf.live_grep({ search = query }) end
+            return fzf[name]()
+        end,
+        actions = {
+            format = function() require('conform').format({ lsp_format = 'fallback' }) end,
+            test = function() require('neotest').run.run() end,
+            breakpoint = function() require('dap').toggle_breakpoint() end,
+        },
+    },
+})
+
+if rex.is_available() then
+    vim.cmd.colorscheme('rex-system')
+end
 
 -- Pack: Arborist
 require('arborist').setup({

@@ -130,6 +130,11 @@
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
+    "rex.nvim": {
+      "rev": "42ad45e95c6244dd13f439a0c50135e8cf174bc8",
+      "src": "https://github.com/odonckers/rex.nvim",
+      "version": "0.3.0 - 0.4.0"
+    },
     "roslyn.nvim": {
       "rev": "13103877cd3adcc395e80740fa5de104457eb22b",
       "src": "https://github.com/seblyng/roslyn.nvim"

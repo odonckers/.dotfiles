@@ -1,4 +1,5 @@
 local dap = require('dap')
+require('dap-go').setup()
 require('persistent-breakpoints').setup({})
 require('dap-view').setup()
 require('nvim-dap-virtual-text').setup({})

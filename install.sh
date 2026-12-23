@@ -131,7 +131,7 @@ install_tools() {
     [[ -x "${XDG_DATA_HOME:-$HOME/.local/share}/netcoredbg/bin/netcoredbg" ]] ||
       "$INSTALLERS/netcoredbg.sh" || warn "netcoredbg build failed."
   fi
-  for f in cargo-tools dotnet-tools; do
+  for f in cargo-tools dotnet-tools go-tools; do
     "$INSTALLERS/$f.sh" || warn "$f installer failed."
   done
 

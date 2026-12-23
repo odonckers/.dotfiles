@@ -146,9 +146,11 @@ vim.pack.add({
     gh('antoinemadec/FixCursorHold.nvim'),
     gh('nvim-neotest/neotest-jest'), -- jest
     gh('nsidorenco/neotest-vstest'), -- dotnet
+    { src = gh('fredrikaverpil/neotest-golang'), version = vim.version.range('^2') }, -- go
 
     -- dap
     gh('mfussenegger/nvim-dap'),
+    gh('leoluz/nvim-dap-go'),
     gh('Weissle/persistent-breakpoints.nvim'),
     gh('igorlfs/nvim-dap-view'),
     gh('theHamsta/nvim-dap-virtual-text'),

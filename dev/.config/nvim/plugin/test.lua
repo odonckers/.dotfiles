@@ -10,6 +10,7 @@ require('neotest').setup({
             end,
         }),
         require('neotest-vstest'),
+        require('neotest-golang')({}),
     },
 })
 

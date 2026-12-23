@@ -9,7 +9,7 @@ export XDG_CACHE_HOME="$HOME/.cache" && mkdir -p $XDG_CACHE_HOME
 [[ -f $HOME/.cargo/env ]] && source "$HOME/.cargo/env"
 
 export PATH="$PATH:$HOME/.local/bin"
-export PATH="$PATH:$HOME/.go/bin"
+export PATH="$PATH:$HOME/go/bin"
 export PATH="$PATH:$HOME/.dotnet/tools"
 export PATH="$PATH:$HOME/.aspire/bin"
 

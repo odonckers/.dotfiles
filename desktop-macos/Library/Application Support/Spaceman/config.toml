@@ -31,19 +31,19 @@ workspace = 1
 [[rules]]
 bundle_id = "notion.id"
 action = "route"
-workspace = 1
+workspace = 2
 
 # ---- Built-in display --------------------------------------------------
 
 [[rules]]
 bundle_id = "com.anthropic.claudefordesktop"
 action = "route"
-workspace = 2
+workspace = 3
 
 [[rules]]
 bundle_id = "com.superlogical.rex"
 action = "route"
-workspace = 3
+workspace = 4
 
 [[rules]]
 bundle_id = "com.spotify.client"
@@ -108,17 +108,17 @@ workspace = 7
 [[rules]]
 bundle_id = "com.openai.codex"
 action = "route"
-workspace = 2
+workspace = 3
 
 [[rules]]
 bundle_id = "com.anthropic.aibo.macOS"
 action = "route"
-workspace = 2
+workspace = 3
 
 [[rules]]
 bundle_id = "com.anysphere.sand"
 action = "route"
-workspace = 2
+workspace = 3
 
 [[rules]]
 bundle_id = "com.apple.FaceTime"

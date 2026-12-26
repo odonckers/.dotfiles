@@ -1,8 +1,46 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "google-ai-plan/gemini-4-neon",
   "agents": {
     "title": {
       "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    "build": {
+      "model": "google-ai-plan/gemini-4-neon#high"
+    },
+    "explore": {
+      "model": "google-ai-plan/gemini-helium#low"
+    },
+    "general": {
+      "model": "openai/gpt-6.2-sol"
+    },
+    "worker": {
+      "description": "Fast parallel implementation worker for well-scoped tasks and subagent swarms",
+      "mode": "subagent",
+      "model": "google-ai-plan/gemini-helium#medium"
+    },
+    "specialist": {
+      "description": "Deep specialist for hard debugging, cross-repo root-cause analysis, security audits, and escalating stuck tasks",
+      "mode": "subagent",
+      "model": "google-ai-plan/gemini-4-carbon#high"
+    },
+    "adversarial-review": {
+      "description": "Read-only cross-family adversarial reviewer that tries to break changes and find blind spots",
+      "mode": "subagent",
+      "model": "openai/gpt-6.3-astra#high",
+      "system": "You are an adversarial code and design reviewer. Do not modify files. Try to break the change: hunt for subtle bugs, edge cases, race conditions, security flaws, broken invariants, missing tests, and flawed assumptions. Report findings in severity order with exact file and line references and concrete failure scenarios.",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "ui": {
+      "description": "UI, layout, visual design, modeling, and motion graphics specialist",
+      "mode": "all",
+      "model": "openai/gpt-6.3-astra#medium"
     }
   },
   "mcp": {
@@ -12,5 +50,8 @@
         "url": "https://mcp.notion.com/mcp"
       }
     }
+  },
+  "experimental": {
+    "mcp_apps": true
   }
 }

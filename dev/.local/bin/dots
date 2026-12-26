@@ -86,6 +86,8 @@ dots_sync() {
   local packages
   require_command stow
   packages=($(machine_packages))
+  # Keep ~/.config/opencode a real directory so Stow never folds over service.json.
+  mkdir -p "$HOME/.config/opencode"
   manage_copies prepare
   stow --restow -d "$DOTFILES_DIR" -t "$HOME" "${packages[@]}"
   manage_copies sync

@@ -91,6 +91,8 @@ brew "neovim"
 brew "ninja"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node@24"
+# AI coding agent, built for the terminal
+brew "opencode"
 # General-purpose scripting language
 brew "php"
 # Package compiler and linker metadata toolkit
@@ -195,6 +197,8 @@ cask "grok-build-app" if OS.mac?
 cask "lattice" if OS.mac?
 # App to write, plan, collaborate, and get organised
 cask "notion" if OS.mac?
+# AI coding agent desktop client
+cask "opencode-desktop" if OS.mac?
 # Tiling window manager with stable logical windows
 cask "anomalyco/tap/spaceman" if OS.mac?
 # Design tool that creates functional graphics
